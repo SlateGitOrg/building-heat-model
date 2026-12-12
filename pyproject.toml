@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "building-heat-model"
+version = "0.1.0"
+description = "Grey-box HVAC zone model: an RC energy balance plus a learned unmeasured heat gain, trained through an RK4 integrator."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "building-heat-model contributors" }]
+dependencies = ["torch>=2.2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+building-heat-model = "building_heat_model.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/building_heat_model"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
